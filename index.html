@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate '90s Love Counter</title>
+    
+    <style>
+        /* * '90s Theming: Inspired by Windows 95, GeoCities, and classic web design.
+         * We use Courier New, bright borders, and a classic teal background.
+         */
+        body {
+            font-family: 'Courier New', Courier, monospace; /* Classic monospace font */
+            background-color: #008080; /* Teal background, very '90s desktop/DOS */
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* The Main "Window" Container */
+        .main-content {
+            background-color: #F0F0F0; /* Light gray window background */
+            color: #000000;
+            padding: 20px 30px;
+            border-top: 2px solid #FFFFFF;
+            border-left: 2px solid #FFFFFF;
+            border-right: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            box-shadow: 6px 6px 0 #000080; /* Dark blue drop shadow */
+            max-width: 500px;
+            width: 90%;
+            margin: auto;
+        }
+
+        /* Title Bar Style */
+        .header-bar {
+            background-color: #000080; /* Classic Windows 95 title blue */
+            color: #FFFFFF;
+            padding: 5px 10px;
+            margin: -20px -30px 20px -30px; /* Adjust to cover the window border */
+            text-align: left;
+            border-bottom: 1px solid #C0C0C0;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0;
+            text-shadow: 1px 1px #FF00FF; /* Pink/Magenta shadow for flair */
+        }
+        
+        /* Information Text */
+        .info-text {
+            color: #000000;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* Counter Display */
+        #counter {
+            background-color: #FFFFFF;
+            border: 1px solid #000000;
+            padding: 15px;
+            margin: 15px auto 25px;
+            width: 90%;
+            max-width: 350px;
+            line-height: 1.6;
+            text-align: left;
+            font-size: 18px;
+            box-shadow: inset 1px 1px 2px #333;
+        }
+
+        #counter div {
+            margin: 5px 0;
+            padding-left: 10px;
+        }
+
+        #counter strong {
+            color: #CC0000; /* Bright red numbers */
+            font-size: 1.4em;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 80px;
+            text-align: right;
+            padding-right: 10px;
+        }
+        
+        /* Marquee Styling (The '90s essential!) */
+        .marquee-container {
+            background-color: #FFFF00; /* Bright yellow background */
+            padding: 5px 0;
+            border: 2px dashed #00FF00; /* Neon green dashed border */
+            overflow: hidden; /* Ensure it stays within bounds */
+        }
+
+        .love-marquee {
+            font-size: 18px;
+            font-weight: bold;
+            color: #800080; /* Classic purple text */
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <div class="header-bar">
+            <h1>⌛ Love Time Tracker V1.0</h1>
+        </div>
+        
+        <p class="info-text">Since the ultimate start date of **June 19, 1993**, we have shared:</p>
+
+        <div id="counter">
+            <!-- Counter details will be inserted here by JavaScript -->
+            <div>Loading the ultimate expression of love...</div>
+        </div>
+
+        <div class="marquee-container">
+            <!-- The scrolling marquee element -->
+            <marquee class="love-marquee" behavior="scroll" direction="left" scrollamount="5">
+                I love you more each minute 💖 I love you more each minute 🌟 I love you more each minute ✨ I love you more each minute 🚀 I love you more each minute
+            </marquee>
+        </div>
+        
+        <p class="info-text" style="font-size: 12px; margin-top: 20px;">
+            <span style="color: #FF0000;">*</span> This counter updates every minute. <span style="color: #FF0000;">*</span>
+        </p>
+    </div>
+
+    <script>
+        // Set the target date: June 19, 1993 (00:00:00)
+        const startDate = new Date('June 19, 1993 00:00:00').getTime();
+        const counterElement = document.getElementById('counter');
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            // Define milliseconds for time units
+            const msPerMinute = 1000 * 60;
+            const msPerHour = msPerMinute * 60;
+            const msPerDay = msPerHour * 24;
+            // Approximate days in a year (365.25 for leap years)
+            const msPerYear = msPerDay * 365.25; 
+
+            // Calculate the components
+            const years = Math.floor(distance / msPerYear);
+            const days = Math.floor((distance % msPerYear) / msPerDay);
+            const hours = Math.floor((distance % msPerDay) / msPerHour);
+            const minutes = Math.floor((distance % msPerHour) / msPerMinute);
+
+            // Output the result with padding and labels
+            counterElement.innerHTML = `
+                <div><strong>${years}</strong> years</div>
+                <div><strong>${days}</strong> days</div>
+                <div><strong>${hours}</strong> hours</div>
+                <div><strong>${minutes}</strong> minutes</div>
+            `;
+        }
+
+        // Run the function immediately and then every minute
+        updateCounter();
+        setInterval(updateCounter, 60000); // Update every 60 seconds (1 minute)
+    </script>
+
+</body>
+</html>
